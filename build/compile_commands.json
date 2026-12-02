@@ -1,0 +1,140 @@
+[
+{
+  "directory": "D:/deep packet inspection/Packet_analyzer/build",
+  "command": "D:\\dpi_mingw64\\bin\\g++.exe  @CMakeFiles\\packet_analyzer.dir\\includes_CXX.rsp -std=gnu++17 -o CMakeFiles\\packet_analyzer.dir\\src\\main.cpp.obj -c \"D:\\deep packet inspection\\Packet_analyzer\\src\\main.cpp\"",
+  "file": "D:/deep packet inspection/Packet_analyzer/src/main.cpp",
+  "output": "CMakeFiles/packet_analyzer.dir/src/main.cpp.obj"
+},
+{
+  "directory": "D:/deep packet inspection/Packet_analyzer/build",
+  "command": "D:\\dpi_mingw64\\bin\\g++.exe  @CMakeFiles\\packet_analyzer.dir\\includes_CXX.rsp -std=gnu++17 -o CMakeFiles\\packet_analyzer.dir\\src\\pcap_reader.cpp.obj -c \"D:\\deep packet inspection\\Packet_analyzer\\src\\pcap_reader.cpp\"",
+  "file": "D:/deep packet inspection/Packet_analyzer/src/pcap_reader.cpp",
+  "output": "CMakeFiles/packet_analyzer.dir/src/pcap_reader.cpp.obj"
+},
+{
+  "directory": "D:/deep packet inspection/Packet_analyzer/build",
+  "command": "D:\\dpi_mingw64\\bin\\g++.exe  @CMakeFiles\\packet_analyzer.dir\\includes_CXX.rsp -std=gnu++17 -o CMakeFiles\\packet_analyzer.dir\\src\\packet_parser.cpp.obj -c \"D:\\deep packet inspection\\Packet_analyzer\\src\\packet_parser.cpp\"",
+  "file": "D:/deep packet inspection/Packet_analyzer/src/packet_parser.cpp",
+  "output": "CMakeFiles/packet_analyzer.dir/src/packet_parser.cpp.obj"
+},
+{
+  "directory": "D:/deep packet inspection/Packet_analyzer/build",
+  "command": "D:\\dpi_mingw64\\bin\\g++.exe  @CMakeFiles\\dpi_tests.dir\\includes_CXX.rsp -std=gnu++17 -o CMakeFiles\\dpi_tests.dir\\tests\\test_parser.cpp.obj -c \"D:\\deep packet inspection\\Packet_analyzer\\tests\\test_parser.cpp\"",
+  "file": "D:/deep packet inspection/Packet_analyzer/tests/test_parser.cpp",
+  "output": "CMakeFiles/dpi_tests.dir/tests/test_parser.cpp.obj"
+},
+{
+  "directory": "D:/deep packet inspection/Packet_analyzer/build",
+  "command": "D:\\dpi_mingw64\\bin\\g++.exe  @CMakeFiles\\dpi_tests.dir\\includes_CXX.rsp -std=gnu++17 -o CMakeFiles\\dpi_tests.dir\\src\\packet_parser.cpp.obj -c \"D:\\deep packet inspection\\Packet_analyzer\\src\\packet_parser.cpp\"",
+  "file": "D:/deep packet inspection/Packet_analyzer/src/packet_parser.cpp",
+  "output": "CMakeFiles/dpi_tests.dir/src/packet_parser.cpp.obj"
+},
+{
+  "directory": "D:/deep packet inspection/Packet_analyzer/build",
+  "command": "D:\\dpi_mingw64\\bin\\g++.exe  @CMakeFiles\\dpi_tests.dir\\includes_CXX.rsp -std=gnu++17 -o CMakeFiles\\dpi_tests.dir\\src\\sni_extractor.cpp.obj -c \"D:\\deep packet inspection\\Packet_analyzer\\src\\sni_extractor.cpp\"",
+  "file": "D:/deep packet inspection/Packet_analyzer/src/sni_extractor.cpp",
+  "output": "CMakeFiles/dpi_tests.dir/src/sni_extractor.cpp.obj"
+},
+{
+  "directory": "D:/deep packet inspection/Packet_analyzer/build",
+  "command": "D:\\dpi_mingw64\\bin\\g++.exe  @CMakeFiles\\dpi_tests.dir\\includes_CXX.rsp -std=gnu++17 -o CMakeFiles\\dpi_tests.dir\\src\\types.cpp.obj -c \"D:\\deep packet inspection\\Packet_analyzer\\src\\types.cpp\"",
+  "file": "D:/deep packet inspection/Packet_analyzer/src/types.cpp",
+  "output": "CMakeFiles/dpi_tests.dir/src/types.cpp.obj"
+},
+{
+  "directory": "D:/deep packet inspection/Packet_analyzer/build",
+  "command": "D:\\dpi_mingw64\\bin\\g++.exe  @CMakeFiles\\dpi_tests.dir\\includes_CXX.rsp -std=gnu++17 -o CMakeFiles\\dpi_tests.dir\\src\\pcap_reader.cpp.obj -c \"D:\\deep packet inspection\\Packet_analyzer\\src\\pcap_reader.cpp\"",
+  "file": "D:/deep packet inspection/Packet_analyzer/src/pcap_reader.cpp",
+  "output": "CMakeFiles/dpi_tests.dir/src/pcap_reader.cpp.obj"
+},
+{
+  "directory": "D:/deep packet inspection/Packet_analyzer/build",
+  "command": "D:\\dpi_mingw64\\bin\\g++.exe  @CMakeFiles\\dpi_tests.dir\\includes_CXX.rsp -std=gnu++17 -o CMakeFiles\\dpi_tests.dir\\src\\connection_tracker.cpp.obj -c \"D:\\deep packet inspection\\Packet_analyzer\\src\\connection_tracker.cpp\"",
+  "file": "D:/deep packet inspection/Packet_analyzer/src/connection_tracker.cpp",
+  "output": "CMakeFiles/dpi_tests.dir/src/connection_tracker.cpp.obj"
+},
+{
+  "directory": "D:/deep packet inspection/Packet_analyzer/build",
+  "command": "D:\\dpi_mingw64\\bin\\g++.exe  @CMakeFiles\\dpi_tests.dir\\includes_CXX.rsp -std=gnu++17 -o CMakeFiles\\dpi_tests.dir\\src\\rule_manager.cpp.obj -c \"D:\\deep packet inspection\\Packet_analyzer\\src\\rule_manager.cpp\"",
+  "file": "D:/deep packet inspection/Packet_analyzer/src/rule_manager.cpp",
+  "output": "CMakeFiles/dpi_tests.dir/src/rule_manager.cpp.obj"
+},
+{
+  "directory": "D:/deep packet inspection/Packet_analyzer/build",
+  "command": "D:\\dpi_mingw64\\bin\\g++.exe  @CMakeFiles\\list_interfaces.dir\\includes_CXX.rsp -std=gnu++17 -o CMakeFiles\\list_interfaces.dir\\src\\list_interfaces.cpp.obj -c \"D:\\deep packet inspection\\Packet_analyzer\\src\\list_interfaces.cpp\"",
+  "file": "D:/deep packet inspection/Packet_analyzer/src/list_interfaces.cpp",
+  "output": "CMakeFiles/list_interfaces.dir/src/list_interfaces.cpp.obj"
+},
+{
+  "directory": "D:/deep packet inspection/Packet_analyzer/build",
+  "command": "D:\\dpi_mingw64\\bin\\g++.exe  @CMakeFiles\\live_capture.dir\\includes_CXX.rsp -std=gnu++17 -o CMakeFiles\\live_capture.dir\\src\\live_capture.cpp.obj -c \"D:\\deep packet inspection\\Packet_analyzer\\src\\live_capture.cpp\"",
+  "file": "D:/deep packet inspection/Packet_analyzer/src/live_capture.cpp",
+  "output": "CMakeFiles/live_capture.dir/src/live_capture.cpp.obj"
+},
+{
+  "directory": "D:/deep packet inspection/Packet_analyzer/build",
+  "command": "D:\\dpi_mingw64\\bin\\g++.exe  @CMakeFiles\\live_capture.dir\\includes_CXX.rsp -std=gnu++17 -o CMakeFiles\\live_capture.dir\\src\\packet_parser.cpp.obj -c \"D:\\deep packet inspection\\Packet_analyzer\\src\\packet_parser.cpp\"",
+  "file": "D:/deep packet inspection/Packet_analyzer/src/packet_parser.cpp",
+  "output": "CMakeFiles/live_capture.dir/src/packet_parser.cpp.obj"
+},
+{
+  "directory": "D:/deep packet inspection/Packet_analyzer/build",
+  "command": "D:\\dpi_mingw64\\bin\\g++.exe  @CMakeFiles\\live_capture.dir\\includes_CXX.rsp -std=gnu++17 -o CMakeFiles\\live_capture.dir\\src\\sni_extractor.cpp.obj -c \"D:\\deep packet inspection\\Packet_analyzer\\src\\sni_extractor.cpp\"",
+  "file": "D:/deep packet inspection/Packet_analyzer/src/sni_extractor.cpp",
+  "output": "CMakeFiles/live_capture.dir/src/sni_extractor.cpp.obj"
+},
+{
+  "directory": "D:/deep packet inspection/Packet_analyzer/build",
+  "command": "D:\\dpi_mingw64\\bin\\g++.exe  @CMakeFiles\\live_capture.dir\\includes_CXX.rsp -std=gnu++17 -o CMakeFiles\\live_capture.dir\\src\\types.cpp.obj -c \"D:\\deep packet inspection\\Packet_analyzer\\src\\types.cpp\"",
+  "file": "D:/deep packet inspection/Packet_analyzer/src/types.cpp",
+  "output": "CMakeFiles/live_capture.dir/src/types.cpp.obj"
+},
+{
+  "directory": "D:/deep packet inspection/Packet_analyzer/build",
+  "command": "D:\\dpi_mingw64\\bin\\g++.exe  @CMakeFiles\\live_capture.dir\\includes_CXX.rsp -std=gnu++17 -o CMakeFiles\\live_capture.dir\\src\\connection_tracker.cpp.obj -c \"D:\\deep packet inspection\\Packet_analyzer\\src\\connection_tracker.cpp\"",
+  "file": "D:/deep packet inspection/Packet_analyzer/src/connection_tracker.cpp",
+  "output": "CMakeFiles/live_capture.dir/src/connection_tracker.cpp.obj"
+},
+{
+  "directory": "D:/deep packet inspection/Packet_analyzer/build",
+  "command": "D:\\dpi_mingw64\\bin\\g++.exe  @CMakeFiles\\live_capture.dir\\includes_CXX.rsp -std=gnu++17 -o CMakeFiles\\live_capture.dir\\src\\rule_manager.cpp.obj -c \"D:\\deep packet inspection\\Packet_analyzer\\src\\rule_manager.cpp\"",
+  "file": "D:/deep packet inspection/Packet_analyzer/src/rule_manager.cpp",
+  "output": "CMakeFiles/live_capture.dir/src/rule_manager.cpp.obj"
+},
+{
+  "directory": "D:/deep packet inspection/Packet_analyzer/build",
+  "command": "D:\\dpi_mingw64\\bin\\g++.exe  @CMakeFiles\\live_capture_mt.dir\\includes_CXX.rsp -std=gnu++17 -o CMakeFiles\\live_capture_mt.dir\\src\\live_capture_mt.cpp.obj -c \"D:\\deep packet inspection\\Packet_analyzer\\src\\live_capture_mt.cpp\"",
+  "file": "D:/deep packet inspection/Packet_analyzer/src/live_capture_mt.cpp",
+  "output": "CMakeFiles/live_capture_mt.dir/src/live_capture_mt.cpp.obj"
+},
+{
+  "directory": "D:/deep packet inspection/Packet_analyzer/build",
+  "command": "D:\\dpi_mingw64\\bin\\g++.exe  @CMakeFiles\\live_capture_mt.dir\\includes_CXX.rsp -std=gnu++17 -o CMakeFiles\\live_capture_mt.dir\\src\\packet_parser.cpp.obj -c \"D:\\deep packet inspection\\Packet_analyzer\\src\\packet_parser.cpp\"",
+  "file": "D:/deep packet inspection/Packet_analyzer/src/packet_parser.cpp",
+  "output": "CMakeFiles/live_capture_mt.dir/src/packet_parser.cpp.obj"
+},
+{
+  "directory": "D:/deep packet inspection/Packet_analyzer/build",
+  "command": "D:\\dpi_mingw64\\bin\\g++.exe  @CMakeFiles\\live_capture_mt.dir\\includes_CXX.rsp -std=gnu++17 -o CMakeFiles\\live_capture_mt.dir\\src\\sni_extractor.cpp.obj -c \"D:\\deep packet inspection\\Packet_analyzer\\src\\sni_extractor.cpp\"",
+  "file": "D:/deep packet inspection/Packet_analyzer/src/sni_extractor.cpp",
+  "output": "CMakeFiles/live_capture_mt.dir/src/sni_extractor.cpp.obj"
+},
+{
+  "directory": "D:/deep packet inspection/Packet_analyzer/build",
+  "command": "D:\\dpi_mingw64\\bin\\g++.exe  @CMakeFiles\\live_capture_mt.dir\\includes_CXX.rsp -std=gnu++17 -o CMakeFiles\\live_capture_mt.dir\\src\\types.cpp.obj -c \"D:\\deep packet inspection\\Packet_analyzer\\src\\types.cpp\"",
+  "file": "D:/deep packet inspection/Packet_analyzer/src/types.cpp",
+  "output": "CMakeFiles/live_capture_mt.dir/src/types.cpp.obj"
+},
+{
+  "directory": "D:/deep packet inspection/Packet_analyzer/build",
+  "command": "D:\\dpi_mingw64\\bin\\g++.exe  @CMakeFiles\\live_capture_mt.dir\\includes_CXX.rsp -std=gnu++17 -o CMakeFiles\\live_capture_mt.dir\\src\\connection_tracker.cpp.obj -c \"D:\\deep packet inspection\\Packet_analyzer\\src\\connection_tracker.cpp\"",
+  "file": "D:/deep packet inspection/Packet_analyzer/src/connection_tracker.cpp",
+  "output": "CMakeFiles/live_capture_mt.dir/src/connection_tracker.cpp.obj"
+},
+{
+  "directory": "D:/deep packet inspection/Packet_analyzer/build",
+  "command": "D:\\dpi_mingw64\\bin\\g++.exe  @CMakeFiles\\live_capture_mt.dir\\includes_CXX.rsp -std=gnu++17 -o CMakeFiles\\live_capture_mt.dir\\src\\rule_manager.cpp.obj -c \"D:\\deep packet inspection\\Packet_analyzer\\src\\rule_manager.cpp\"",
+  "file": "D:/deep packet inspection/Packet_analyzer/src/rule_manager.cpp",
+  "output": "CMakeFiles/live_capture_mt.dir/src/rule_manager.cpp.obj"
+}
+]

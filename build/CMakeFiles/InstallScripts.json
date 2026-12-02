@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"D:/deep packet inspection/Packet_analyzer/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

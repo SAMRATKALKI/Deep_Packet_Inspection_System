@@ -1,0 +1,8 @@
+D:/deep packet inspection/Packet_analyzer/build/CMakeFiles/packet_analyzer.dir
+D:/deep packet inspection/Packet_analyzer/build/CMakeFiles/dpi_tests.dir
+D:/deep packet inspection/Packet_analyzer/build/CMakeFiles/list_interfaces.dir
+D:/deep packet inspection/Packet_analyzer/build/CMakeFiles/live_capture.dir
+D:/deep packet inspection/Packet_analyzer/build/CMakeFiles/live_capture_mt.dir
+D:/deep packet inspection/Packet_analyzer/build/CMakeFiles/test.dir
+D:/deep packet inspection/Packet_analyzer/build/CMakeFiles/edit_cache.dir
+D:/deep packet inspection/Packet_analyzer/build/CMakeFiles/rebuild_cache.dir

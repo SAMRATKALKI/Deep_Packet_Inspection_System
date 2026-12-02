@@ -92,6 +92,15 @@ class PacketParser {
 public:
     // Parse a raw packet and fill in the ParsedPacket structure
     static bool parse(const RawPacket& raw, ParsedPacket& parsed);
+
+    // Link-layer (Data Link Type / DLT) validation.
+    // Only Ethernet II (DLT_EN10MB == 1) is supported. Use this at the
+    // integration boundary (right after opening a PCAP / capture source) to
+    // reject unsupported formats BEFORE any Ethernet parsing is attempted.
+    static bool isSupportedLinkType(uint32_t dlt);
+
+    // Human-readable name for a DLT value (for clear error reporting).
+    static std::string linkTypeToString(uint32_t dlt);
     
     // Helper functions to convert to human-readable strings
     static std::string macToString(const uint8_t* mac);
@@ -128,6 +137,16 @@ namespace EtherType {
     constexpr uint16_t IPv4 = 0x0800;
     constexpr uint16_t IPv6 = 0x86DD;
     constexpr uint16_t ARP  = 0x0806;
+}
+
+// Data Link Type (DLT) values (subset relevant to this engine).
+// Only DLT_EN10MB (Ethernet II) is currently supported by PacketParser.
+namespace DLT {
+    constexpr uint32_t EN10MB = 1;   // Ethernet II  (supported)
+    constexpr uint32_t NULL_ = 0;    // BSD loopback (unsupported here)
+    constexpr uint32_t RAW  = 101;   // Raw IP        (unsupported here)
+    constexpr uint32_t SLL  = 113;   // Linux cooked  (unsupported here)
+    constexpr uint32_t RADIOTAP = 127; // 802.11 radiotap (unsupported here)
 }
 
 } // namespace PacketAnalyzer
