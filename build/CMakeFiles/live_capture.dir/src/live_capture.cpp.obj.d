@@ -329,6 +329,7 @@ CMakeFiles/live_capture.dir/src/live_capture.cpp.obj: \
  D:/dpi_mingw64/include/c++/16.2.0/csignal \
  D:/dpi_mingw64/x86_64-w64-mingw32/include/signal.h \
  D:/dpi_mingw64/x86_64-w64-mingw32/include/pthread_signal.h \
+ D:/dpi_mingw64/include/c++/16.2.0/cstdarg \
  D:/dpi_mingw64/include/c++/16.2.0/cstdio \
  D:/dpi_mingw64/include/c++/16.2.0/cstring \
  D:/dpi_mingw64/include/c++/16.2.0/iostream \

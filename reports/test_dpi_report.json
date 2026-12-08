@@ -1,0 +1,14 @@
+{
+  "packets": 77,
+  "captured_bytes": 5738,
+  "original_bytes": 5738,
+  "tcp_packets": 73,
+  "udp_packets": 4,
+  "dns_packets": 4,
+  "tls_packets": 16,
+  "quic_packets": 0,
+  "unique_ips": 22,
+  "flows": 27,
+  "unknown_packets": 57,
+  "unknown_bytes": 3230
+}

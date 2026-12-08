@@ -23,6 +23,7 @@
 
 #include <atomic>
 #include <csignal>
+#include <cstdarg>
 #include <cstdio>
 #include <cstring>
 #include <iostream>
@@ -81,9 +82,26 @@ bool appFromName(const std::string& name, DPI::AppType& out) {
 
 } // namespace
 
+// ============================================================================
+// Diagnostic logging (enabled by --diag flag)
+// ============================================================================
+struct DiagConfig {
+    bool enabled = false;
+    bool verbose = false;
+};
+
+void diagLog(const DiagConfig& cfg, const char* fmt, ...) {
+    if (!cfg.enabled) return;
+    va_list args;
+    va_start(args, fmt);
+    std::vprintf(fmt, args);
+    va_end(args);
+}
+
 int main(int argc, char** argv) {
     // ---- Optional rule configuration (reuses existing RuleManager) --------
     DPI::RuleManager rules;
+    DiagConfig diag;
     for (int i = 1; i < argc; ++i) {
         std::string a = argv[i];
         if (a == "--block-ip" && i + 1 < argc) {
@@ -94,6 +112,11 @@ int main(int argc, char** argv) {
             DPI::AppType t;
             if (appFromName(argv[++i], t)) rules.blockApp(t);
             else std::fprintf(stderr, "[Rules] Unknown app: %s\n", argv[i]);
+        } else if (a == "--diag") {
+            diag.enabled = true;
+        } else if (a == "--diag-verbose") {
+            diag.enabled = true;
+            diag.verbose = true;
         }
     }
 
@@ -211,6 +234,14 @@ int main(int argc, char** argv) {
         }
         ++dpi_parsed;
 
+        diagLog(diag, "[DIAG] pkt#%llu parsed: eth_type=0x%04x has_ip=%d proto=%u tcp=%d udp=%d "
+                   "src=%s:%u dst=%s:%u payload_len=%zu payload_ptr=%p\n",
+                   cap_packets, parsed.ether_type, parsed.has_ip, parsed.protocol,
+                   parsed.has_tcp, parsed.has_udp,
+                   parsed.src_ip.c_str(), parsed.src_port,
+                   parsed.dest_ip.c_str(), parsed.dest_port,
+                   parsed.payload_length, (void*)parsed.payload_data);
+
         if (!parsed.has_ip || (!parsed.has_tcp && !parsed.has_udp)) {
             std::printf("Packet #%llu  caplen=%u  (non-IP/TCP/UDP, skipped)\n", cap_packets, header->caplen);
             continue;
@@ -243,14 +274,42 @@ int main(int argc, char** argv) {
             const uint8_t* pl = parsed.payload_data;
             size_t pln = parsed.payload_length;
             if (parsed.has_tcp && parsed.dest_port == 443) {
-                if (auto sni = DPI::SNIExtractor::extract(pl, pln))
+                diagLog(diag, "[DIAG] pkt#%llu TLS attempt: dest_port=443 payload_len=%zu\n", cap_packets, pln);
+                if (auto sni = DPI::SNIExtractor::extract(pl, pln)) {
                     tracker.classifyConnection(conn, DPI::sniToAppType(*sni), *sni);
+                    diagLog(diag, "[DIAG] pkt#%llu SNI extracted: %s -> app=%s\n", cap_packets, sni->c_str(), DPI::appTypeToString(DPI::sniToAppType(*sni)).c_str());
+                } else {
+                    diagLog(diag, "[DIAG] pkt#%llu SNI extract returned nullopt\n", cap_packets);
+                }
             } else if (parsed.has_tcp && parsed.dest_port == 80) {
-                if (auto host = DPI::HTTPHostExtractor::extract(pl, pln))
-                    tracker.classifyConnection(conn, DPI::sniToAppType(*host), *host);
+                diagLog(diag, "[DIAG] pkt#%llu HTTP attempt: dest_port=80 payload_len=%zu tcp_flags=0x%02x\n", cap_packets, pln, parsed.tcp_flags);
+                if (diag.verbose && pln > 0) {
+                    // Print first 200 bytes of payload for debugging
+                    size_t dump_len = std::min<size_t>(pln, 200);
+                    std::printf("[DIAG] pkt#%llu HTTP payload (first %zu bytes):\n", cap_packets, dump_len);
+                    for (size_t i = 0; i < dump_len; ++i) {
+                        char c = (pl[i] >= 32 && pl[i] <= 126) ? (char)pl[i] : '.';
+                        std::printf("%c", c);
+                        if ((i + 1) % 80 == 0) std::printf("\n");
+                    }
+                    std::printf("\n");
+                }
+                bool isReq = DPI::HTTPHostExtractor::isHTTPRequest(pl, pln);
+                diagLog(diag, "[DIAG] pkt#%llu isHTTPRequest=%d\n", cap_packets, isReq);
+                if (auto host = DPI::HTTPHostExtractor::extract(pl, pln)) {
+                    tracker.classifyConnection(conn, DPI::AppType::HTTP, *host);
+                    diagLog(diag, "[DIAG] pkt#%llu Host extracted: %s -> app=HTTP\n", cap_packets, host->c_str());
+                } else {
+                    diagLog(diag, "[DIAG] pkt#%llu Host extract returned nullopt\n", cap_packets);
+                }
             } else if (parsed.dest_port == 53 || parsed.src_port == 53) {
-                if (auto dom = DPI::DNSExtractor::extractQuery(pl, pln))
+                diagLog(diag, "[DIAG] pkt#%llu DNS attempt: port=53 payload_len=%zu\n", cap_packets, pln);
+                if (auto dom = DPI::DNSExtractor::extractQuery(pl, pln)) {
                     tracker.classifyConnection(conn, DPI::AppType::DNS, *dom);
+                    diagLog(diag, "[DIAG] pkt#%llu DNS extracted: %s\n", cap_packets, dom->c_str());
+                } else {
+                    diagLog(diag, "[DIAG] pkt#%llu DNS extract returned nullopt\n", cap_packets);
+                }
             }
         }
 

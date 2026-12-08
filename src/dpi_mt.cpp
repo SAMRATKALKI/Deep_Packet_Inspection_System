@@ -20,6 +20,7 @@
 #include "pcap_reader.h"
 #include "packet_parser.h"
 #include "sni_extractor.h"
+#include "offline_analyzer.h"
 #include "types.h"
 
 using namespace PacketAnalyzer;
@@ -616,6 +617,22 @@ Example:
 }
 
 int main(int argc, char* argv[]) {
+    if (argc >= 2 && std::string(argv[1]) == "analyze") {
+        PacketAnalyzer::AnalyzerConfig cfg;
+        cfg.input = (argc >= 3) ? argv[2] : "";
+        for (int i = 3; i < argc; ++i) {
+            std::string a = argv[i];
+            if (a == "--output" && i + 1 < argc) cfg.outdir = argv[++i];
+            else if (a == "--format" && i + 1 < argc) {
+                std::string f = argv[++i];
+                cfg.md = f.find("md") != std::string::npos;
+                cfg.json = f.find("json") != std::string::npos;
+            }
+        }
+        if (cfg.input.empty()) { std::cerr << "Usage: analyze <pcap> [--output dir] [--format md,json]\n"; return 1; }
+        PacketAnalyzer::OfflineAnalyzer a(cfg);
+        return a.run() ? 0 : 1;
+    }
     if (argc < 3) {
         printUsage(argv[0]);
         return 1;

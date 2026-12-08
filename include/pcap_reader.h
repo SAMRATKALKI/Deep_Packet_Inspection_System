@@ -63,10 +63,21 @@ private:
     std::ifstream file_;
     PcapGlobalHeader global_header_;
     bool needs_byte_swap_ = false;
+    bool nanosecond_resolution_ = false;
+    bool modified_format_ = false;
+    uint16_t packet_header_size_ = sizeof(PcapPacketHeader);  // 16 (standard) or 24 (modified)
     
     // Helper to swap bytes if needed
     uint16_t maybeSwap16(uint16_t value);
     uint32_t maybeSwap32(uint32_t value);
+
+    // Read a little/native uint32 from a byte buffer, applying byte order.
+    uint32_t read32(const uint8_t* p);
+
+    // Disambiguate the 0xa1b2cd34 magic: standard nanosecond PCAP uses a
+    // 16-byte packet header, the legacy "modified" format uses 24 bytes.
+    // Returns the detected packet header size (16 or 24).
+    uint16_t detectPacketHeaderSize();
 };
 
 } // namespace PacketAnalyzer

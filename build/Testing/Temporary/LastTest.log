@@ -1,34 +1,40 @@
-Start testing: Dec 01 15:43 India Standard Time
+Start testing: Dec 08 17:00 India Standard Time
 ----------------------------------------------------------
 1/1 Testing: dpi_tests
 1/1 Test: dpi_tests
 Command: "D:/deep packet inspection/Packet_analyzer/build/dpi_tests.exe"
 Directory: D:/deep packet inspection/Packet_analyzer/build
-"dpi_tests" start time: Dec 01 15:43 India Standard Time
+"dpi_tests" start time: Dec 08 17:00 India Standard Time
 Output:
 ----------------------------------------------------------
 Opened PCAP file: test_eth_dlt.pcap
   Version: 2.4
   Snaplen: 65535 bytes
+  Resolution: microseconds
+  Byte order: little-endian
   Link type: 1 (Ethernet)
 Opened PCAP file: test_sll_dlt.pcap
   Version: 2.4
   Snaplen: 65535 bytes
+  Resolution: microseconds
+  Byte order: little-endian
   Link type: 113
 Opened PCAP file: test_null_dlt.pcap
   Version: 2.4
   Snaplen: 65535 bytes
+  Resolution: microseconds
+  Byte order: little-endian
   Link type: 0
 [RuleManager] Blocked app: YouTube
 
 81 checks, 0 failures
 ALL TESTS PASSED
 <end of output>
-Test time =   0.10 sec
+Test time =   0.32 sec
 ----------------------------------------------------------
 Test Passed.
-"dpi_tests" end time: Dec 01 15:43 India Standard Time
+"dpi_tests" end time: Dec 08 17:00 India Standard Time
 "dpi_tests" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-End testing: Dec 01 15:43 India Standard Time
+End testing: Dec 08 17:00 India Standard Time
