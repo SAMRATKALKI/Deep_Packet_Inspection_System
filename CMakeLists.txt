@@ -106,7 +106,6 @@ target_include_directories(dpi_offline_analyzer PRIVATE
 
 target_link_libraries(dpi_offline_analyzer PRIVATE Threads::Threads)
 
-
 if(NPCAP_INCLUDE_DIR AND NPCAP_LIBRARY)
     add_executable(list_interfaces src/list_interfaces.cpp)
     target_include_directories(list_interfaces PRIVATE ${NPCAP_INCLUDE_DIR} ${CMAKE_SOURCE_DIR}/include)

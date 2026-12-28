@@ -123,7 +123,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="bg-gray-900 border-b border-gray-800 px-4 py-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+      <header className="bg-gray-900 border-b border-gray-800 px-3 sm:px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-base sm:text-lg font-bold">DPI Network Intelligence</h1>
         {report && (
           <div className="flex flex-wrap gap-2">
@@ -133,11 +133,11 @@ export default function App() {
         )}
       </header>
 
-      <div className="flex min-w-0 flex-1 flex-col lg:flex-row">
-        <aside className="flex shrink-0 items-center gap-1 overflow-x-auto border-b border-gray-800 bg-gray-900 p-2 lg:w-48 lg:flex-col lg:items-stretch lg:gap-1 lg:border-b-0 lg:border-r">
+      <div className="flex min-w-0 flex-1 lg:flex-row">
+        <aside className="shrink-0 self-start sticky top-0 lg:max-h-[calc(100vh-56px)] overflow-y-auto overscroll-contain bg-gray-900 border-r border-gray-800 p-1 sm:p-2 space-y-1 lg:w-48 lg:border-r lg:border-b-0">
           {tabs.map(t => (
             <button key={t} onClick={() => setTab(t)}
-              className={`whitespace-nowrap px-3 py-2 rounded text-sm lg:whitespace-normal lg:text-left ${tab === t ? "bg-blue-600" : "hover:bg-gray-800"}`}>
+              className={`whitespace-nowrap min-w-0 break-words text-left px-2 sm:px-3 py-2 rounded text-xs sm:text-sm lg:whitespace-normal lg:text-left ${tab === t ? "bg-blue-600" : "hover:bg-gray-800"}`}>
               {t.charAt(0).toUpperCase() + t.slice(1)}
             </button>
           ))}
@@ -146,8 +146,8 @@ export default function App() {
         <main className="min-w-0 flex-1 p-2 sm:p-4 overflow-x-hidden">
           {/* Upload */}
           <div className="bg-gray-900 border border-gray-800 rounded p-4 mb-4">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-              <label className="flex w-full sm:w-auto items-center justify-center gap-2 px-3 py-2 bg-gray-800 rounded cursor-pointer hover:bg-gray-700">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+              <label className="w-full sm:w-auto flex items-center justify-center gap-2 px-3 py-3 sm:py-2 bg-gray-800 rounded cursor-pointer hover:bg-gray-700">
                 <Upload size={16} /> Choose PCAP
                 <input type="file" accept=".pcap,.pcapng" className="hidden" onChange={e => setFile(e.target.files?.[0] || null)} />
               </label>
@@ -157,7 +157,7 @@ export default function App() {
                 </span>
               )}
               <button onClick={analyze} disabled={!file || status === "UPLOADING" || status === "ANALYZING"}
-                className="inline-flex w-full items-center justify-center px-4 py-2 bg-blue-600 rounded disabled:opacity-50 sm:w-auto whitespace-nowrap">
+                className="inline-flex w-full items-center justify-center px-4 py-2 bg-blue-600 rounded disabled:opacity-50 sm:w-auto sm:py-2 whitespace-nowrap">
                 {status === "ANALYZING" ? "Analyzing..." : "Analyze PCAP"}
               </button>
             </div>
