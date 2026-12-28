@@ -1,0 +1,27 @@
+# Linux CMake build artifacts
+/build-linux/
+
+# C/C++ build artifacts
+/build/
+/build2/
+*.exe
+*.obj
+*.o
+*.a
+*.pdb
+*.ilk
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Runtime analysis data and generated reports
+/work/
+/reports/
+*.pcap
+*.pcapng
+
+# Frontend dependencies and build output
+/frontend/node_modules/
+/frontend/dist/
+">

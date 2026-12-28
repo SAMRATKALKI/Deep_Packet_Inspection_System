@@ -5,7 +5,7 @@ import {
 } from "recharts";
 import { Upload } from "lucide-react";
 
-const API = "http://localhost:8000";
+const API = import.meta.env.VITE_API_URL ?? (import.meta.env.DEV ? "http://localhost:8000" : "");
 const COLORS = ["#3b82f6","#10b981","#f59e0b","#ef4444","#8b5cf6","#06b6d4","#ec4899","#84cc16"];
 
 function fmt(n: any) { if (n == null || isNaN(n)) return "—"; return Number(n).toLocaleString(); }
@@ -34,14 +34,36 @@ export default function App() {
       const j = await r.json();
       setAid(j.id);
       setStatus("ANALYZING");
+      const deadline = Date.now() + 620_000;
       let done = false;
+
       while (!done) {
+        if (Date.now() >= deadline) {
+          throw new Error("Analysis timed out while waiting for the backend.");
+        }
+
         await new Promise(res => setTimeout(res, 1000));
-        const s = await fetch(`${API}/api/analyses/${j.id}`).then(x => x.json());
-        if (s.status === "COMPLETED") done = true;
-        else if (s.status === "FAILED") throw new Error(s.error || "failed");
+
+        const statusResponse = await fetch(`${API}/api/analyses/${j.id}`);
+        if (!statusResponse.ok) {
+          throw new Error(`Status request failed (${statusResponse.status}): ${await statusResponse.text()}`);
+        }
+
+        const s = await statusResponse.json();
+
+        if (s.status === "COMPLETED") {
+          done = true;
+        } else if (s.status === "FAILED") {
+          throw new Error(s.error || "Analysis failed.");
+        }
       }
-      const rep = await fetch(`${API}/api/analyses/${j.id}/report`).then(x => x.json());
+
+      const reportResponse = await fetch(`${API}/api/analyses/${j.id}/report`);
+      if (!reportResponse.ok) {
+        throw new Error(`Report request failed (${reportResponse.status}): ${await reportResponse.text()}`);
+      }
+
+      const rep = await reportResponse.json();
       setReport(rep);
       setStatus("COMPLETED");
     } catch (e: any) {
@@ -59,7 +81,7 @@ export default function App() {
   );
 
   const Card = ({ title, children }: any) => (
-    <div className="bg-gray-900 border border-gray-800 rounded p-4">
+    <div className="min-w-0 bg-gray-900 border border-gray-800 rounded p-4">
       <h3 className="text-sm font-semibold mb-3 text-gray-300">{title}</h3>
       {children}
     </div>
@@ -73,9 +95,9 @@ export default function App() {
     const slice = filtered.slice(page * pageSize, (page + 1) * pageSize);
     return (
       <div>
-        <input className="mb-2 px-2 py-1 bg-gray-800 border border-gray-700 rounded text-sm w-64" placeholder="Search..." value={q} onChange={e => { setQ(e.target.value); setPage(0); }} />
+        <input className="mb-2 w-full px-2 py-2 bg-gray-800 border border-gray-700 rounded text-sm sm:w-64 max-w-full" placeholder="Search..." value={q} onChange={e => { setQ(e.target.value); setPage(0); }} />
         <div className="overflow-auto max-h-96">
-          <table className="w-full text-sm">
+          <table className="w-full min-w-max text-sm">
             <thead className="bg-gray-800 sticky top-0">
               <tr>{cols.map((c: any) => <th key={c.key} className="text-left p-2">{c.label}</th>)}</tr>
             </thead>
@@ -101,41 +123,45 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="bg-gray-900 border-b border-gray-800 px-4 py-3 flex items-center justify-between">
-        <h1 className="text-lg font-bold">DPI Network Intelligence</h1>
+      <header className="bg-gray-900 border-b border-gray-800 px-4 py-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <h1 className="text-base sm:text-lg font-bold">DPI Network Intelligence</h1>
         {report && (
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <a href={`${API}/api/analyses/${aid}/download?format=md`} className="text-sm px-3 py-1 bg-gray-800 rounded hover:bg-gray-700">Download MD</a>
             <a href={`${API}/api/analyses/${aid}/download?format=json`} className="text-sm px-3 py-1 bg-gray-800 rounded hover:bg-gray-700">Download JSON</a>
           </div>
         )}
       </header>
 
-      <div className="flex flex-1">
-        <aside className="w-48 bg-gray-900 border-r border-gray-800 p-2 space-y-1">
+      <div className="flex min-w-0 flex-1 flex-col lg:flex-row">
+        <aside className="flex shrink-0 items-center gap-1 overflow-x-auto border-b border-gray-800 bg-gray-900 p-2 lg:w-48 lg:flex-col lg:items-stretch lg:gap-1 lg:border-b-0 lg:border-r">
           {tabs.map(t => (
             <button key={t} onClick={() => setTab(t)}
-              className={`w-full text-left px-3 py-2 rounded text-sm ${tab === t ? "bg-blue-600" : "hover:bg-gray-800"}`}>
+              className={`whitespace-nowrap px-3 py-2 rounded text-sm lg:whitespace-normal lg:text-left ${tab === t ? "bg-blue-600" : "hover:bg-gray-800"}`}>
               {t.charAt(0).toUpperCase() + t.slice(1)}
             </button>
           ))}
         </aside>
 
-        <main className="flex-1 p-4 overflow-auto">
+        <main className="min-w-0 flex-1 p-2 sm:p-4 overflow-x-hidden">
           {/* Upload */}
           <div className="bg-gray-900 border border-gray-800 rounded p-4 mb-4">
-            <div className="flex items-center gap-3">
-              <label className="flex items-center gap-2 px-3 py-2 bg-gray-800 rounded cursor-pointer hover:bg-gray-700">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <label className="flex w-full sm:w-auto items-center justify-center gap-2 px-3 py-2 bg-gray-800 rounded cursor-pointer hover:bg-gray-700">
                 <Upload size={16} /> Choose PCAP
                 <input type="file" accept=".pcap,.pcapng" className="hidden" onChange={e => setFile(e.target.files?.[0] || null)} />
               </label>
-              {file && <span className="text-sm">{file.name} ({file.size} bytes)</span>}
+              {file && (
+                <span className="min-w-0 flex-1 truncate text-sm text-gray-300" title={`${file.name} (${fmtBytes(file.size)})`}>
+                  {file.name} ({fmtBytes(file.size)})
+                </span>
+              )}
               <button onClick={analyze} disabled={!file || status === "UPLOADING" || status === "ANALYZING"}
-                className="px-4 py-2 bg-blue-600 rounded disabled:opacity-50">
+                className="inline-flex w-full items-center justify-center px-4 py-2 bg-blue-600 rounded disabled:opacity-50 sm:w-auto whitespace-nowrap">
                 {status === "ANALYZING" ? "Analyzing..." : "Analyze PCAP"}
               </button>
             </div>
-            {err && <div className="text-red-400 mt-2 text-sm">{err}</div>}
+            {err && <div className="mt-2 text-sm text-red-400 break-words">{err}</div>}
           </div>
 
           {!report && status !== "FAILED" && (

@@ -24,7 +24,28 @@ if(APPLE)
 endif()
 
 # ---------------------------------------------------------------------------
-# Tests (parser / memory-safety). Does not affect the packet_analyzer target.
+# Offline DPI engine (portable, no Npcap). Builds on Windows (MinGW) and
+# Linux (GCC), including Ubuntu ARM64.
+# ---------------------------------------------------------------------------
+add_executable(dpi_engine
+    src/dpi_mt.cpp
+    src/pcap_reader.cpp
+    src/packet_parser.cpp
+    src/sni_extractor.cpp
+    src/types.cpp
+    src/offline_analyzer.cpp
+    src/dns_extractor.cpp
+    src/quic_extractor.cpp
+    src/discovery_extractor.cpp
+    src/connection_tracker.cpp
+    src/rule_manager.cpp
+)
+target_include_directories(dpi_engine PRIVATE ${CMAKE_SOURCE_DIR}/include)
+find_package(Threads REQUIRED)
+target_link_libraries(dpi_engine PRIVATE Threads::Threads)
+set_target_properties(dpi_engine PROPERTIES CXX_STANDARD 17 CXX_STANDARD_REQUIRED ON)
+
+
 # Build with:  cmake -S . -B build && cmake --build build
 # Run with:    ctest --test-dir build --output-on-failure
 # ---------------------------------------------------------------------------
@@ -64,6 +85,27 @@ find_library(NPCAP_LIBRARY
           "C:/Program Files/Npcap SDK/Lib/x64" "C:/Program Files/Npcap SDK/Lib")
 
 find_package(Threads REQUIRED)
+
+# Standalone offline PCAP analyzer used by the FastAPI backend (Linux production target).
+# Generates JSON and Markdown reports without Npcap or live-capture dependencies.
+add_executable(dpi_offline_analyzer
+    src/offline_main.cpp
+    src/offline_analyzer.cpp
+    src/pcap_reader.cpp
+    src/packet_parser.cpp
+    src/dns_extractor.cpp
+    src/quic_extractor.cpp
+    src/discovery_extractor.cpp
+    src/sni_extractor.cpp
+    src/types.cpp
+)
+
+target_include_directories(dpi_offline_analyzer PRIVATE
+    ${CMAKE_SOURCE_DIR}/include
+)
+
+target_link_libraries(dpi_offline_analyzer PRIVATE Threads::Threads)
+
 
 if(NPCAP_INCLUDE_DIR AND NPCAP_LIBRARY)
     add_executable(list_interfaces src/list_interfaces.cpp)
