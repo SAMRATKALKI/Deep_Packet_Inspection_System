@@ -1,0 +1,6 @@
+
+# Linux CMake build artifacts
+/build-linux/
+__pycache__/
+*.py[cod]
+/work/

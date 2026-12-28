@@ -65,6 +65,28 @@ find_library(NPCAP_LIBRARY
 
 find_package(Threads REQUIRED)
 
+# Standalone offline PCAP analyzer used by the FastAPI backend.
+# Generates JSON and Markdown reports without Npcap or live-capture dependencies.
+add_executable(dpi_offline_analyzer
+    src/offline_main.cpp
+    src/offline_analyzer.cpp
+    src/pcap_reader.cpp
+    src/packet_parser.cpp
+    src/dns_extractor.cpp
+    src/quic_extractor.cpp
+    src/discovery_extractor.cpp
+    src/sni_extractor.cpp
+    src/types.cpp
+)
+
+target_include_directories(dpi_offline_analyzer PRIVATE
+    ${CMAKE_SOURCE_DIR}/include
+)
+
+target_link_libraries(dpi_offline_analyzer PRIVATE Threads::Threads)
+
+
+
 if(NPCAP_INCLUDE_DIR AND NPCAP_LIBRARY)
     add_executable(list_interfaces src/list_interfaces.cpp)
     target_include_directories(list_interfaces PRIVATE ${NPCAP_INCLUDE_DIR} ${CMAKE_SOURCE_DIR}/include)
