@@ -5,7 +5,7 @@ import {
 } from "recharts";
 import { Upload } from "lucide-react";
 
-const API = import.meta.env.VITE_API_URL ?? (import.meta.env.DEV ? "http://localhost:8000" : "");
+const API = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
 const COLORS = ["#3b82f6","#10b981","#f59e0b","#ef4444","#8b5cf6","#06b6d4","#ec4899","#84cc16"];
 
 function fmt(n: any) { if (n == null || isNaN(n)) return "—"; return Number(n).toLocaleString(); }
@@ -14,6 +14,19 @@ function fmtBytes(n: any) {
   const u = ["B","KB","MB","GB"]; let i = 0; let v = Number(n);
   while (v >= 1024 && i < u.length - 1) { v /= 1024; i++; }
   return `${v.toFixed(1)} ${u[i]}`;
+}
+
+async function readErrorDetail(res: Response): Promise<string> {
+  const text = await res.text();
+  if (!text) return `HTTP ${res.status}`;
+  try {
+    const data = JSON.parse(text);
+    if (typeof data?.detail === "string") return data.detail;
+    if (data?.detail) return JSON.stringify(data.detail);
+  } catch {
+    // not JSON
+  }
+  return text;
 }
 
 export default function App() {
@@ -26,11 +39,11 @@ export default function App() {
 
   const analyze = async () => {
     if (!file) return;
-    setStatus("UPLOADING"); setErr("");
+    setStatus("UPLOADING"); setErr(""); setReport(null);
     const fd = new FormData(); fd.append("file", file);
     try {
       const r = await fetch(`${API}/api/analyses`, { method: "POST", body: fd });
-      if (!r.ok) throw new Error(await r.text());
+      if (!r.ok) throw new Error(`Upload failed (${r.status}): ${await readErrorDetail(r)}`);
       const j = await r.json();
       setAid(j.id);
       setStatus("ANALYZING");
@@ -46,7 +59,7 @@ export default function App() {
 
         const statusResponse = await fetch(`${API}/api/analyses/${j.id}`);
         if (!statusResponse.ok) {
-          throw new Error(`Status request failed (${statusResponse.status}): ${await statusResponse.text()}`);
+          throw new Error(`Status request failed (${statusResponse.status}): ${await readErrorDetail(statusResponse)}`);
         }
 
         const s = await statusResponse.json();
@@ -54,20 +67,27 @@ export default function App() {
         if (s.status === "COMPLETED") {
           done = true;
         } else if (s.status === "FAILED") {
-          throw new Error(s.error || "Analysis failed.");
+          throw new Error(s.error || "Analysis failed (no error detail returned by backend).");
         }
       }
 
       const reportResponse = await fetch(`${API}/api/analyses/${j.id}/report`);
       if (!reportResponse.ok) {
-        throw new Error(`Report request failed (${reportResponse.status}): ${await reportResponse.text()}`);
+        throw new Error(`Report request failed (${reportResponse.status}): ${await readErrorDetail(reportResponse)}`);
       }
 
       const rep = await reportResponse.json();
       setReport(rep);
       setStatus("COMPLETED");
     } catch (e: any) {
-      setErr(e.message); setStatus("FAILED");
+      const msg = e?.message || String(e);
+      console.error("Analysis error:", e);
+      if (msg === "Failed to fetch" || msg.includes("NetworkError")) {
+        setErr(`Cannot reach backend API at ${API || window.location.origin}. Make sure the backend is running and CORS/API URL are configured. (${msg})`);
+      } else {
+        setErr(msg);
+      }
+      setStatus("FAILED");
     }
   };
 
@@ -95,7 +115,7 @@ export default function App() {
     const slice = filtered.slice(page * pageSize, (page + 1) * pageSize);
     return (
       <div>
-        <input className="mb-2 w-full px-2 py-2 bg-gray-800 border border-gray-700 rounded text-sm sm:w-64 max-w-full" placeholder="Search..." value={q} onChange={e => { setQ(e.target.value); setPage(0); }} />
+        <input className="mb-2 px-2 py-2 bg-gray-800 border border-gray-700 rounded text-sm w-full sm:w-64 max-w-full" placeholder="Search..." value={q} onChange={e => { setQ(e.target.value); setPage(0); }} />
         <div className="overflow-auto max-h-96">
           <table className="w-full min-w-max text-sm">
             <thead className="bg-gray-800 sticky top-0">
@@ -133,17 +153,17 @@ export default function App() {
         )}
       </header>
 
-      <div className="flex min-w-0 flex-1 lg:flex-row">
-        <aside className="shrink-0 self-start sticky top-0 lg:max-h-[calc(100vh-56px)] overflow-y-auto overscroll-contain bg-gray-900 border-r border-gray-800 p-1 sm:p-2 space-y-1 lg:w-48 lg:border-r lg:border-b-0">
+      <div className="flex flex-1 min-h-0">
+        <aside className="w-36 sm:w-48 shrink-0 self-start sticky top-0 max-h-[calc(100vh-56px)] overflow-y-auto overscroll-contain bg-gray-900 border-r border-gray-800 p-1 sm:p-2 space-y-1">
           {tabs.map(t => (
             <button key={t} onClick={() => setTab(t)}
-              className={`whitespace-nowrap min-w-0 break-words text-left px-2 sm:px-3 py-2 rounded text-xs sm:text-sm lg:whitespace-normal lg:text-left ${tab === t ? "bg-blue-600" : "hover:bg-gray-800"}`}>
+              className={`w-full min-w-0 break-words text-left px-2 sm:px-3 py-2 rounded text-xs sm:text-sm ${tab === t ? "bg-blue-600" : "hover:bg-gray-800"}`}>
               {t.charAt(0).toUpperCase() + t.slice(1)}
             </button>
           ))}
         </aside>
 
-        <main className="min-w-0 flex-1 p-2 sm:p-4 overflow-x-hidden">
+        <main className="min-w-0 flex-1 p-2 sm:p-4 overflow-x-auto">
           {/* Upload */}
           <div className="bg-gray-900 border border-gray-800 rounded p-4 mb-4">
             <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
@@ -151,17 +171,13 @@ export default function App() {
                 <Upload size={16} /> Choose PCAP
                 <input type="file" accept=".pcap,.pcapng" className="hidden" onChange={e => setFile(e.target.files?.[0] || null)} />
               </label>
-              {file && (
-                <span className="min-w-0 flex-1 truncate text-sm text-gray-300" title={`${file.name} (${fmtBytes(file.size)})`}>
-                  {file.name} ({fmtBytes(file.size)})
-                </span>
-              )}
+              {file && <span className="min-w-0 break-all text-sm">{file.name} ({file.size} bytes)</span>}
               <button onClick={analyze} disabled={!file || status === "UPLOADING" || status === "ANALYZING"}
-                className="inline-flex w-full items-center justify-center px-4 py-2 bg-blue-600 rounded disabled:opacity-50 sm:w-auto sm:py-2 whitespace-nowrap">
+                className="w-full sm:w-auto px-4 py-3 sm:py-2 bg-blue-600 rounded disabled:opacity-50">
                 {status === "ANALYZING" ? "Analyzing..." : "Analyze PCAP"}
               </button>
             </div>
-            {err && <div className="mt-2 text-sm text-red-400 break-words">{err}</div>}
+            {err && <div className="text-red-400 mt-2 text-sm whitespace-pre-wrap break-words">{err}</div>}
           </div>
 
           {!report && status !== "FAILED" && (
