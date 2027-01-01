@@ -163,6 +163,13 @@ def get_analysis_or_404(aid: str) -> dict:
     return analysis
 
 
+def _safe_resolve(path: Path) -> Path | None:
+    try:
+        return path.resolve()
+    except OSError:
+        return None
+
+
 def _is_within_work(path: Path) -> bool:
     """True only for paths strictly inside the configured WORK directory."""
     try:
@@ -290,10 +297,9 @@ async def cleanup_expired_analyses() -> dict[str, int]:
         for aid in active_ids:
             item = analyses.get(aid)
             if item:
-                try:
-                    protected_dirs.add(Path(item["dir"]).resolve())
-                except OSError:
-                    continue
+                resolved = _safe_resolve(Path(item["dir"]))
+                if resolved is not None:
+                    protected_dirs.add(resolved)
 
         # Tracked completed/failed analyses.
         expired_tracked: list[tuple[str, Path]] = []
@@ -313,9 +319,12 @@ async def cleanup_expired_analyses() -> dict[str, int]:
                 logger.error("Could not inspect analysis %s (%s): %s", aid, directory, exc)
 
         # Abandoned UUID directories left on disk from crashes/restarts.
-        tracked_paths = {
-            Path(item["dir"]).resolve() for item in analyses.values()
-        }
+        tracked_paths: set[Path] = set()
+        for item in analyses.values():
+            resolved = _safe_resolve(Path(item["dir"]))
+            if resolved is not None:
+                tracked_paths.add(resolved)
+
         expired_orphans: list[Path] = []
         try:
             entries = list(WORK.iterdir())
@@ -325,9 +334,10 @@ async def cleanup_expired_analyses() -> dict[str, int]:
             entries = []
 
         for entry in entries:
-            resolved = entry.resolve()
+            resolved = _safe_resolve(entry)
             if (
-                resolved in protected_dirs
+                resolved is None
+                or resolved in protected_dirs
                 or resolved in tracked_paths
                 or not _is_managed_analysis_dir(entry)
             ):
@@ -353,7 +363,8 @@ async def cleanup_expired_analyses() -> dict[str, int]:
                 logger.exception("Failed to delete expired analysis %s directory: %s", aid, directory)
 
         for directory in expired_orphans:
-            if directory.resolve() in protected_dirs:
+            resolved = _safe_resolve(directory)
+            if resolved is not None and resolved in protected_dirs:
                 continue
             try:
                 await _delete_analysis_dir(directory)
